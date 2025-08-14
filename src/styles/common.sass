@@ -1,0 +1,46 @@
+$normalRadius: 6px
+
+.flex-row
+    width: 100%
+    display: flex
+    flex-direction: row
+    align-items: center
+
+.flex-col
+    width: 100%
+    display: flex
+    flex-direction: column
+    align-items: center
+
+.center
+    display: flex
+    justify-content: center
+    align-items: center
+
+@mixin button($radius:2px)
+    padding: 6px 20px
+    border-radius: $radius
+    border: 1px solid
+    cursor: pointer
+    font-size: 1rem
+    font-weight: bold
+    color: white
+    transition: background-color 0.3s ease
+    text-align: center
+    &:hover
+        background-color: #007B9A
+
+    &:disabled
+        background-color: #ccc
+        cursor: not-allowed
+
+    &.danger
+        background-color: #FF0000
+
+        &:hover
+            background-color: #B30000
+
+@mixin grid($colNum:2,$gap:6px)
+    display: grid
+    grid-template-columns: repeat($colNum, 1fr)
+    gap: $gap
